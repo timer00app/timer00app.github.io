@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Timer00</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#14161c;color:#edefe6;font-family:-apple-system,system-ui,Roboto,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:40px 22px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:36px;line-height:1.05;margin:0;font-weight:900;font-style:italic;letter-spacing:-1px}
+p{font-size:18px;line-height:1.35;margin:0;font-weight:600}
+a{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:3px;padding:20px 14px;font-size:20px}
+#o{background:#aff91e;color:#0a0b0f;font-size:25px;padding:26px 14px}
+.s{border:2px solid #edefe699;color:#edefe6}
+hr{width:100%;border:0;border-top:2px solid #edefe633;margin:14px 0 2px}
+[hidden]{display:none}
+</style></head><body><main>
+<h1 id="t"></h1><p id="b"></p><a id="o"></a><hr><p id="m"></p>
+<a class="s" id="ios" href="https://apps.apple.com/it/app/timer00-hiit-timer-coach/id6836316826">App Store</a>
+<a class="s" id="and" href="https://play.google.com/store/apps/details?id=com.timer00.app">Google Play</a>
+</main><script>
+// La scheda sta dopo il #: resta nel telefono, non arriva a nessun server.
+var T={it:["La tua scheda è pronta!","Tocca il bottone: si apre nell'app.","Apri in Timer00","Non hai ancora l'app? Scaricala, poi torna qui e tocca il bottone.","Link incompleto. Torna alla tua IA, copia la risposta e in Timer00 tocca «Incolla e crea»."],
+en:["Your workout is ready!","Tap the button to open it in the app.","Open in Timer00","Don't have the app yet? Get it, then come back here and tap the button.","Incomplete link. Go back to your AI, copy the answer and tap “Paste & create” in Timer00."],
+es:["¡Tu rutina está lista!","Toca el botón: se abre en la app.","Abrir en Timer00","¿Aún no tienes la app? Descárgala, vuelve aquí y toca el botón.","Enlace incompleto. Copia la respuesta de tu IA y pégala en Timer00."],
+fr:["Ta séance est prête !","Touche le bouton : elle s'ouvre dans l'app.","Ouvrir dans Timer00","Pas encore l'app ? Télécharge-la, reviens ici et touche le bouton.","Lien incomplet. Copie la réponse de ton IA et colle-la dans Timer00."],
+de:["Dein Training ist fertig!","Tippe auf den Button: Es öffnet sich in der App.","In Timer00 öffnen","Noch keine App? Lade sie, komm zurück und tippe auf den Button.","Link unvollständig. Kopiere die Antwort deiner KI und füge sie in Timer00 ein."],
+nl:["Je training is klaar!","Tik op de knop: hij opent in de app.","Open in Timer00","Nog geen app? Download hem, kom terug en tik op de knop.","Link onvolledig. Kopieer het antwoord van je AI en plak het in Timer00."],
+pt:["Seu treino está pronto!","Toque no botão: abre no app.","Abrir no Timer00","Ainda não tem o app? Baixe, volte aqui e toque no botão.","Link incompleto. Copie a resposta da sua IA e cole no Timer00."],
+pl:["Twój trening jest gotowy!","Dotknij przycisku: otworzy się w aplikacji.","Otwórz w Timer00","Nie masz aplikacji? Pobierz ją, wróć tutaj i dotknij przycisku.","Niepełny link. Skopiuj odpowiedź AI i wklej ją w Timer00."],
+ru:["Тренировка готова!","Нажми кнопку: она откроется в приложении.","Открыть в Timer00","Ещё нет приложения? Скачай, вернись сюда и нажми кнопку.","Неполная ссылка. Скопируй ответ ИИ и вставь его в Timer00."],
+tr:["Antrenmanın hazır!","Düğmeye dokun: uygulamada açılır.","Timer00'da aç","Uygulama yok mu? İndir, buraya dön ve düğmeye dokun.","Bağlantı eksik. Yapay zekânın yanıtını kopyalayıp Timer00'a yapıştır."],
+ja:["メニューができました!","ボタンをタップするとアプリで開きます。","Timer00で開く","アプリがまだの方は、ダウンロード後ここに戻ってボタンをタップ。","リンクが不完全です。AIの回答をコピーしてTimer00に貼り付けてください。"],
+ko:["운동이 준비됐어요!","버튼을 누르면 앱에서 열려요.","Timer00에서 열기","앱이 없나요? 받은 뒤 여기로 돌아와 버튼을 누르세요.","링크가 불완전해요. AI 답변을 복사해 Timer00에 붙여 넣으세요."],
+zh:["训练已准备好!","点按钮即可在应用中打开。","在 Timer00 中打开","还没有应用?下载后回到这里点按钮。","链接不完整。请复制 AI 的回答并粘贴到 Timer00。"]};
+var g=(navigator.language||"en").slice(0,2),x=T[g]||T.en,$=function(i){return document.getElementById(i)},h=location.hash,ok=/#n=.*[&]w=[a-z0-9_]+\./i.test(h);
+document.documentElement.lang=T[g]?g:"en";
+$("t").textContent=ok?x[0]:"Timer00";$("b").textContent=ok?x[1]:x[4];$("m").textContent=x[3];
+$("o").textContent=x[2];$("o").hidden=!ok;$("o").href="timer00://w"+h;
+addEventListener("hashchange",function(){location.reload()});
+var u=navigator.userAgent;if(/Android/.test(u))$("ios").hidden=true;else if(/iPhone|iPad/.test(u))$("and").hidden=true;
+</script></body></html>

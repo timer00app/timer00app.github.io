@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scarica Timer00</title>
+<meta name="description" content="Il timer che ti allena: 500 esercizi animati e un coach che ti parla. iPhone e Android.">
+<meta property="og:title" content="Timer00 · Il timer che ti allena"><meta property="og:description" content="500 esercizi animati e un coach che ti parla. iPhone e Android.">
+<meta property="og:image" content="https://timer00app.github.io/anteprima.jpg">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0a0b0f;color:#edefe6;font-family:-apple-system,system-ui,Roboto,sans-serif;display:flex;justify-content:center}
+main{position:relative;width:100%;max-width:440px;padding:30px 22px 40px;display:flex;flex-direction:column;gap:14px}
+#logo{width:210px;height:auto}
+h1{font-size:40px;line-height:1.02;margin:6px 0 0;font-weight:900;font-style:italic;letter-spacing:-1px;text-transform:uppercase}h1 b{color:#aff91e}
+p{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:600}
+a{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:3px;padding:22px 14px;font-size:22px;background:#aff91e;color:#0a0b0f}
+#lingua{display:flex;gap:4px;position:absolute;top:26px;right:18px}#lingua a{background:none;color:#8d938c;font-size:15px;padding:8px}#lingua a.on{color:#aff91e}
+#foto{width:100%;height:auto;border-radius:10px;margin-top:8px}
+</style></head><body><main>
+<img id="logo" src="logo.png" alt="Timer00" width="800" height="148">
+<div id="lingua"><a id="lit" href="#it">IT</a><a id="len" href="#en">EN</a></div>
+<h1 id="t">Il timer<br><b>che ti allena</b></h1><p id="b">500 esercizi animati e un coach che ti parla. Senza account, senza pubblicità.</p>
+<a id="ios" href="https://apps.apple.com/it/app/timer00-hiit-timer-coach/id6836316826">Scarica per iPhone</a>
+<a id="and" href="https://play.google.com/store/apps/details?id=com.timer00.app">Scarica per Android</a>
+<img id="foto" src="coach_it.jpg" alt="Timer00" width="675" height="1200">
+</main><script>
+var $=function(i){return document.getElementById(i)},u=navigator.userAgent;
+var T={it:["Scarica Timer00","Il timer<br><b>che ti allena</b>","500 esercizi animati e un coach che ti parla. Senza account, senza pubblicità.","Scarica per iPhone","Scarica per Android"],
+en:["Get Timer00","The timer<br><b>that trains you</b>","500 animated exercises and a coach that talks to you. No account, no ads.","Get it for iPhone","Get it for Android"]};
+// Italiano se è tra le lingue del telefono o se il telefono è in Italia; IT/EN in alto per cambiare.
+function auto(){var l=(navigator.languages||[navigator.language||""]).some(function(x){return /^it/i.test(x)}),z="";
+try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return l||z==="Europe/Rome"?"it":"en"}
+function lingua(){var h=location.hash.slice(1),l=T[h]?h:auto(),x=T[l];document.documentElement.lang=l;document.title=x[0];
+$("t").innerHTML=x[1];$("b").textContent=x[2];$("ios").textContent=x[3];$("and").textContent=x[4];$("foto").src="coach_"+l+".jpg";
+$("ios").href="https://apps.apple.com/"+(l==="it"?"it":"gb")+"/app/timer00-hiit-timer-coach/id6836316826";
+$("lit").className=l==="it"?"on":"";$("len").className=l==="en"?"on":""}
+lingua();addEventListener("hashchange",lingua);
+if(/Android/.test(u))$("ios").before($("and"));
+</script></body></html>

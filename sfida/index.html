@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Timer00</title><meta property="og:title" content="Timer00 🔥"><meta property="og:image" content="https://timer00app.github.io/anteprima.jpg"><meta property="og:description" content="Ce la fai? · Can you do it?">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#14161c;color:#edefe6;font-family:-apple-system,system-ui,Roboto,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:40px 22px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:36px;line-height:1.05;margin:0;font-weight:900;font-style:italic;letter-spacing:-1px}
+p{font-size:18px;line-height:1.35;margin:0;font-weight:600}
+a{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:3px;padding:20px 14px;font-size:20px}
+#o{background:#aff91e;color:#0a0b0f;font-size:25px;padding:26px 14px}
+.s{border:2px solid #edefe699;color:#edefe6}
+hr{width:100%;border:0;border-top:2px solid #edefe633;margin:14px 0 2px}
+[hidden]{display:none}
+#t span{display:block;color:#aff91e}
+</style></head><body><main>
+<h1 id="t"></h1><p id="b"></p><a id="o"></a><hr><p id="m"></p>
+<a class="s" id="ios" href="https://apps.apple.com/it/app/timer00-hiit-timer-coach/id6836316826">App Store</a>
+<a class="s" id="and" href="https://play.google.com/store/apps/details?id=com.timer00.app">Google Play</a>
+</main><script>
+// La sfida sta dopo il #: resta nel telefono, non arriva a nessun server.
+var T={"it": ["ti sfida!", "Un amico", "Tocca il bottone: la sfida si apre nell'app. Ce la fai?", "Apri la sfida", "Non hai ancora l'app? Scaricala gratis, poi torna qui e tocca il bottone.", "Link incompleto. Fatti rimandare la sfida."], "en": ["challenges you!", "A friend", "Tap the button to open the challenge in the app. Can you do it?", "Open the challenge", "Don't have the app yet? Get it for free, then come back here and tap the button.", "Incomplete link. Ask your friend to send it again."], "es": ["¡te reta!", "Un amigo", "Toca el botón: el reto se abre en la app. ¿Puedes?", "Abrir el reto", "¿Aún no tienes la app? Descárgala gratis, vuelve aquí y toca el botón.", "Enlace incompleto. Pide que te lo envíen de nuevo."], "fr": ["te défie !", "Un ami", "Touche le bouton : le défi s'ouvre dans l'app. Cap ou pas cap ?", "Ouvrir le défi", "Pas encore l'app ? Télécharge-la gratuitement, reviens ici et touche le bouton.", "Lien incomplet. Demande qu'on te le renvoie."], "de": ["fordert dich heraus!", "Jemand", "Tippe auf den Button: Die Challenge öffnet sich in der App. Schaffst du das?", "Challenge öffnen", "Noch keine App? Lade sie gratis, komm zurück und tippe auf den Button.", "Link unvollständig. Lass ihn dir nochmal schicken."], "nl": ["daagt je uit!", "Een vriend", "Tik op de knop: de uitdaging opent in de app. Lukt het jou?", "Open de uitdaging", "Nog geen app? Download hem gratis, kom terug en tik op de knop.", "Link onvolledig. Vraag om hem opnieuw te sturen."], "pt": ["desafia-te!", "Um amigo", "Toca no botão: o desafio abre na app. Consegues?", "Abrir o desafio", "Ainda não tens a app? Descarrega-a grátis, volta aqui e toca no botão.", "Link incompleto. Pede que to enviem de novo."], "pl": ["rzuca ci wyzwanie!", "Ktoś znajomy", "Dotknij przycisku: wyzwanie otworzy się w aplikacji. Dasz radę?", "Otwórz wyzwanie", "Nie masz aplikacji? Pobierz ją za darmo, wróć tutaj i dotknij przycisku.", "Niepełny link. Poproś o ponowne wysłanie."], "ru": ["бросает тебе вызов!", "Друг", "Нажми кнопку: вызов откроется в приложении. Сможешь?", "Открыть вызов", "Ещё нет приложения? Скачай бесплатно, вернись сюда и нажми кнопку.", "Неполная ссылка. Попроси отправить её ещё раз."], "tr": ["sana meydan okuyor!", "Bir arkadaşın", "Düğmeye dokun: meydan okuma uygulamada açılır. Yapabilir misin?", "Meydan okumayı aç", "Uygulama yok mu? Ücretsiz indir, buraya dön ve düğmeye dokun.", "Bağlantı eksik. Yeniden göndermesini iste."], "ja": ["からの挑戦状!", "友達", "ボタンをタップするとアプリで開きます。できる?", "挑戦を開く", "アプリがまだの方は、無料でダウンロード後ここに戻ってボタンをタップ。", "リンクが不完全です。もう一度送ってもらってください。"], "ko": ["님의 도전장!", "친구", "버튼을 누르면 앱에서 열려요. 할 수 있어요?", "도전 열기", "앱이 없나요? 무료로 받은 뒤 여기로 돌아와 버튼을 누르세요.", "링크가 불완전해요. 다시 보내 달라고 하세요."], "zh": ["向你发起挑战!", "好友", "点按钮在应用中打开挑战。敢不敢?", "打开挑战", "还没有应用?免费下载后回到这里点按钮。", "链接不完整。请对方重新发送。"]};
+var g=(navigator.language||"en").slice(0,2),x=T[g]||T.en,$=function(i){return document.getElementById(i)},h=location.hash,ok=/#c=[a-z0-9_.]+&l=[1-4]&r=\d+&s=\d+/i.test(h),n="";
+try{n=decodeURIComponent((h.match(/[&]n=([^&]*)/)||[])[1]||"").replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g," ").trim().slice(0,18)}catch(e){}
+document.documentElement.lang=T[g]?g:"en";
+if(ok){$("t").textContent=(n||x[1]).toUpperCase();var s=document.createElement("span");s.textContent=x[0].toUpperCase();$("t").appendChild(s)}else $("t").textContent="Timer00";
+$("b").textContent=ok?x[2]:x[5];$("m").textContent=x[4];
+$("o").textContent=x[3];$("o").hidden=!ok;$("o").href="timer00://s"+h;
+addEventListener("hashchange",function(){location.reload()});
+var u=navigator.userAgent;if(/Android/.test(u))$("ios").hidden=true;else if(/iPhone|iPad/.test(u))$("and").hidden=true;
+</script></body></html>
