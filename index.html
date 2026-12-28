@@ -7,30 +7,31 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#0a0b0f;color:#edefe6;font-family:-apple-system,system-ui,Roboto,sans-serif;display:flex;justify-content:center}
 main{position:relative;width:100%;max-width:440px;padding:30px 22px 40px;display:flex;flex-direction:column;gap:14px}
-#logo{width:210px;height:auto}
+#logo{width:184px;height:auto}
 h1{font-size:40px;line-height:1.02;margin:6px 0 0;font-weight:900;font-style:italic;letter-spacing:-1px;text-transform:uppercase}h1 b{color:#aff91e}
 p{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:600}
 a{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:3px;padding:22px 14px;font-size:22px;background:#aff91e;color:#0a0b0f}
-#lingua{display:flex;gap:4px;position:absolute;top:26px;right:18px}#lingua a{background:none;color:#8d938c;font-size:15px;padding:8px}#lingua a.on{color:#aff91e}
+#lingua{position:absolute;top:26px;right:18px;max-width:130px;background:#0a0b0f;color:#aff91e;border:1px solid #3b3f42;border-radius:3px;font:800 16px -apple-system,system-ui,Roboto,sans-serif;padding:8px}
 #foto{width:100%;height:auto;border-radius:10px;margin-top:8px}
 </style></head><body><main>
 <img id="logo" src="logo.png" alt="Timer00" width="800" height="148">
-<div id="lingua"><a id="lit" href="#it">IT</a><a id="len" href="#en">EN</a></div>
+<select id="lingua" aria-label="Language"><option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="nl">Nederlands</option><option value="pt">Português</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option></select>
 <h1 id="t">Il timer<br><b>che ti allena</b></h1><p id="b">500 esercizi animati e un coach che ti parla. Senza account, senza pubblicità.</p>
 <a id="ios" href="https://apps.apple.com/it/app/timer00-hiit-timer-coach/id6836316826">Scarica per iPhone</a>
 <a id="and" href="https://play.google.com/store/apps/details?id=com.timer00.app">Scarica per Android</a>
 <img id="foto" src="coach_it.jpg" alt="Timer00" width="675" height="1200">
 </main><script>
 var $=function(i){return document.getElementById(i)},u=navigator.userAgent;
-var T={it:["Scarica Timer00","Il timer<br><b>che ti allena</b>","500 esercizi animati e un coach che ti parla. Senza account, senza pubblicità.","Scarica per iPhone","Scarica per Android"],
-en:["Get Timer00","The timer<br><b>that trains you</b>","500 animated exercises and a coach that talks to you. No account, no ads.","Get it for iPhone","Get it for Android"]};
-// Italiano se è tra le lingue del telefono o se il telefono è in Italia; IT/EN in alto per cambiare.
-function auto(){var l=(navigator.languages||[navigator.language||""]).some(function(x){return /^it/i.test(x)}),z="";
-try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return l||z==="Europe/Rome"?"it":"en"}
-function lingua(){var h=location.hash.slice(1),l=T[h]?h:auto(),x=T[l];document.documentElement.lang=l;document.title=x[0];
-$("t").innerHTML=x[1];$("b").textContent=x[2];$("ios").textContent=x[3];$("and").textContent=x[4];$("foto").src="coach_"+l+".jpg";
-$("ios").href="https://apps.apple.com/"+(l==="it"?"it":"gb")+"/app/timer00-hiit-timer-coach/id6836316826";
-$("lit").className=l==="it"?"on":"";$("len").className=l==="en"?"on":""}
+var T={"it": ["Scarica Timer00", "Il timer|che ti allena", "500 esercizi animati e un coach che ti parla. Senza account, senza pubblicità.", "Scarica per iPhone", "Scarica per Android", "Italiano"], "en": ["Get Timer00", "The timer|that trains you", "500 animated exercises and a coach that talks to you. No account, no ads.", "Get it for iPhone", "Get it for Android", "English"], "es": ["Descarga Timer00", "El timer|que te entrena", "500 ejercicios animados y un coach que te habla. Sin cuenta, sin anuncios.", "Descargar para iPhone", "Descargar para Android", "Español"], "fr": ["Télécharge Timer00", "Le minuteur|qui t'entraîne", "500 exercices animés et un coach qui te parle. Sans compte, sans pub.", "Télécharger pour iPhone", "Télécharger pour Android", "Français"], "de": ["Timer00 laden", "Der Timer,|der dich trainiert", "500 animierte Übungen und ein Coach, der mit dir spricht. Ohne Konto, ohne Werbung.", "Für iPhone laden", "Für Android laden", "Deutsch"], "nl": ["Download Timer00", "De timer|die je traint", "500 geanimeerde oefeningen en een coach die tegen je praat. Geen account, geen reclame.", "Download voor iPhone", "Download voor Android", "Nederlands"], "pt": ["Descarrega o Timer00", "O timer|que te treina", "500 exercícios animados e um coach que fala contigo. Sem conta, sem anúncios.", "Descarregar para iPhone", "Descarregar para Android", "Português"], "pl": ["Pobierz Timer00", "Timer,|który cię trenuje", "500 animowanych ćwiczeń i trener, który do ciebie mówi. Bez konta, bez reklam.", "Pobierz na iPhone'a", "Pobierz na Androida", "Polski"], "ru": ["Скачай Timer00", "Таймер,|который тебя тренирует", "500 анимированных упражнений и тренер, который с тобой говорит. Без аккаунта, без рекламы.", "Скачать для iPhone", "Скачать для Android", "Русский"], "tr": ["Timer00'ı indir", "Seni çalıştıran|zamanlayıcı", "500 animasyonlu egzersiz ve seninle konuşan bir koç. Hesap yok, reklam yok.", "iPhone için indir", "Android için indir", "Türkçe"], "ja": ["Timer00をダウンロード", "あなたを鍛える|タイマー", "500種類のアニメーション付きエクササイズと、話しかけてくれるコーチ。アカウント不要、広告なし。", "iPhone版をダウンロード", "Android版をダウンロード", "日本語"], "ko": ["Timer00 다운로드", "나를 단련시키는|타이머", "애니메이션 운동 500가지와 말로 이끌어 주는 코치. 계정도 광고도 없어요.", "iPhone용 다운로드", "Android용 다운로드", "한국어"], "zh": ["下载 Timer00", "带你训练的|计时器", "500 个动画动作，还有会说话的教练。无需账号，没有广告。", "下载 iPhone 版", "下载 Android 版", "中文"]};
+// L'App Store vuole il Paese: quello della lingua, dove l'app c'è; se no Regno Unito.
+var P={it:"it",es:"es",fr:"fr",de:"de",nl:"nl",pt:"pt",pl:"pl",ru:"ru",tr:"tr"};
+// La prima lingua del telefono tra le nostre; in Italia l'italiano; se no l'inglese. Si cambia in alto.
+function auto(){var a=(navigator.languages||[navigator.language||""]).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return T[x]}),z="";
+try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}return z==="Europe/Rome"&&(!a.length||a[0]==="en")?"it":a[0]||"en"}
+function lingua(){var h=location.hash.slice(1),l=T[h]?h:auto(),x=T[l],w=x[1].split("|"),b=document.createElement("b");document.documentElement.lang=l;document.title=x[0];
+b.textContent=w[1];$("t").replaceChildren(w[0],document.createElement("br"),b);$("b").textContent=x[2];$("ios").textContent=x[3];$("and").textContent=x[4];$("foto").src="coach_"+(l==="it"?"it":"en")+".jpg";
+$("ios").href="https://apps.apple.com/"+(P[l]||"gb")+"/app/timer00-hiit-timer-coach/id6836316826";$("lingua").value=l}
+$("lingua").onchange=function(){location.hash=this.value};
 lingua();addEventListener("hashchange",lingua);
 if(/Android/.test(u))$("ios").before($("and"));
 </script></body></html>
